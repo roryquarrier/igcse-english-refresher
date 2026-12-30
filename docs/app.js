@@ -530,14 +530,15 @@
     document.title = s.title + " \u00B7 IGCSE English Refresher";
 
     var isDash = s.kind === "dashboard";
-    els.body.hidden = isDash;
     els.toggleWrap.hidden = isDash;
     els.quizHost.hidden = true;
     els.quizHost.innerHTML = "";
 
     if (isDash) {
+      els.body.hidden = false;
       renderDashboard(s);
     } else {
+      els.body.hidden = false;
       els.body.innerHTML = s.html;
       wrapTables(els.body);
       decorateHeadings(els.body);
